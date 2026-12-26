@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --cream:#f6efe0;
+  --cream2:#efe4cd;
+  --surface:#fffaf0;
+  --green:#1d4a38;
+  --green2:#2a6350;
+  --green-soft:#e3ecdd;
+  --gold:#b98a2f;
+  --gold-soft:#f0dfae;
+  --ink:#25352c;
+  --muted:#6d7a6e;
+  --line:#e2d5b8;
+}
+html{scroll-behavior:smooth}
+/* Monitor desktop lebar: skala huruf naik agar tidak tampak kecil di tengah layar */
+@media (min-width:1536px){html{font-size:17.5px}}
+body{background:var(--cream);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.font-display{font-family:'Fraunces',Georgia,serif}
+.font-arabic{font-family:'Amiri',serif}
+.pattern{
+  background-image:radial-gradient(circle at 1px 1px, rgba(185,138,47,.28) 1px, transparent 0);
+  background-size:22px 22px;
+}
+input,textarea,select{outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--green2)!important;box-shadow:0 0 0 3px rgba(42,99,80,.15)}
+/* Gambar PNG transparan popout: tanpa frame, menyatu dengan latar halaman */
+.popout{filter:drop-shadow(0 22px 22px rgba(29,74,56,.28))}
+.arch-bg{background:radial-gradient(circle at 50% 38%, rgba(240,223,174,.95), rgba(227,236,221,.55) 58%, rgba(227,236,221,0) 78%)}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.floaty{animation:floaty 3.2s ease-in-out infinite alternate}
+/* Running text bawah layar MZ (seperti TV masjid) */
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee 30s linear infinite}
+@media (prefers-reduced-motion:reduce){.floaty,.marquee-track{animation:none}}
